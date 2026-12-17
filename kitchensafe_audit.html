@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitchenSafe Audit — FSSAI Catering Food Safety Checklist</title>
+  <style>
+    /* =========================================================
+       CSS Variables & Reset (Zero External CDN Dependencies)
+       ========================================================= */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+
+      --amber-800: #92400e;
+      --amber-500: #f59e0b;
+      --amber-200: #fde68a;
+      --amber-50: #fffbeb;
+
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-300: #fca5a5;
+      --red-200: #fecaca;
+      --red-50: #fef2f2;
+
+      --teal-800: #115e59;
+      --teal-100: #ccfbf1;
+      --teal-300: #5eead4;
+
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* =========================================================
+       Layout Containers
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================
+       Top Brand Header
+       ========================================================= */
+    .brand-header {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+      color: #ffffff;
+      padding: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #a7f3d0;
+    }
+
+    .brand-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .btn-header:active { transform: scale(0.98); }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ecfdf5;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-reset:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-print {
+      background: #ffffff;
+      color: var(--emerald-900);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-print:hover { background: var(--emerald-50); }
+
+    /* =========================================================
+       Sticky Score Dashboard
+       ========================================================= */
+    .sticky-dashboard {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+    }
+
+    .dash-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .score-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .score-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .score-den {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .score-pct {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .score-meta {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .na-tag {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      border: 1px solid var(--border);
+      margin-left: 4px;
+    }
+    .na-tag.visible { display: inline-block; }
+
+    /* Live Grade Badge */
+    .grade-badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--slate-100);
+      color: var(--slate-600);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 118px;
+    }
+    .grade-badge .g-letter {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .grade-badge .g-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .grade-badge.grade-aplus {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border-color: #6ee7b7;
+    }
+    .grade-badge.grade-a {
+      background: var(--teal-100);
+      color: var(--teal-800);
+      border-color: var(--teal-300);
+    }
+    .grade-badge.grade-b {
+      background: var(--amber-50);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+    }
+    .grade-badge.grade-fail {
+      background: #fee2e2;
+      color: var(--red-700);
+      border-color: var(--red-300);
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: opacity 0.3s;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-600), #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Critical Failure Alert Banner */
+    .critical-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--red-50);
+      border: 1.5px solid var(--red-300);
+      color: #7f1d1d;
+      font-size: 0.8rem;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .critical-banner.visible { display: flex; }
+    .critical-banner svg { flex-shrink: 0; color: var(--red-600); margin-top: 1px; }
+
+    /* Filters & Search */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--slate-700);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-pill:hover { background: var(--slate-200); }
+    .filter-pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 200px;
+      max-width: 260px;
+      min-width: 170px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 7px 12px 7px 32px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      background: #ffffff;
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    /* =========================================================
+       Main Content & Collapsible Metadata Panel
+       ========================================================= */
+    main {
+      flex: 1;
+      padding: 18px 0 32px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .panel-toggle {
+      width: 100%;
+      background: var(--surface-alt);
+      border: none;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .panel-toggle:hover { background: var(--slate-100); }
+
+    .panel-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-summary {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-soft);
+    }
+    .chevron.open { transform: rotate(180deg); }
+
+    .panel-body {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .panel-body.collapsed { display: none; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    /* Grading Legend Strip */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .legend-card {
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .legend-card strong { display: block; font-size: 0.76rem; }
+    .legend-card .l-val {
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+    .l-aplus { background: var(--emerald-50); border-color: #a7f3d0; color: var(--emerald-900); }
+    .l-a { background: #f0fdfa; border-color: #99f6e4; color: var(--teal-800); }
+    .l-b { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); }
+    .l-fail { background: var(--red-50); border-color: var(--red-200); color: var(--red-700); }
+
+    /* =========================================================
+       Flat Sequential Checklist Cards (Q1 to Q48)
+       ========================================================= */
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .audit-card.is-critical {
+      border-color: var(--amber-200);
+    }
+
+    .audit-card.is-critical-fail {
+      border-color: var(--red-300);
+      background: var(--red-50);
+      box-shadow: 0 0 0 1px var(--red-200);
+    }
+
+    .card-layout {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .q-badge.critical {
+      background: #fef3c7;
+      color: var(--amber-800);
+      border-color: #fcd34d;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    .crit-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--red-50);
+      color: var(--red-700);
+      border: 1px solid var(--red-200);
+    }
+
+    .pts-info {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-left: 2px;
+    }
+    .pts-info strong { color: var(--text); }
+
+    .q-text {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    /* Scoring Toggle Buttons */
+    .score-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .score-btn {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.12s;
+      user-select: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .score-btn:hover { background: var(--slate-100); }
+    .score-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--slate-100);
+    }
+    .score-btn.active-C {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border-color: var(--emerald-600);
+    }
+    .score-btn.active-PC {
+      background: var(--amber-500);
+      color: #ffffff;
+      border-color: var(--amber-500);
+    }
+    .score-btn.active-NC {
+      background: var(--red-600);
+      color: #ffffff;
+      border-color: var(--red-600);
+    }
+    .score-btn.active-NA {
+      background: var(--slate-600);
+      color: #ffffff;
+      border-color: var(--slate-600);
+    }
+
+    /* Corrective Action Notes */
+    .note-section {
+      margin-top: 9px;
+    }
+
+    .note-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--emerald-700);
+      cursor: pointer;
+    }
+    .note-toggle-btn:hover { text-decoration: underline; }
+
+    .note-wrap {
+      margin-top: 7px;
+      display: none;
+    }
+    .note-wrap.open { display: block; }
+
+    .note-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      resize: vertical;
+      min-height: 54px;
+      outline: none;
+    }
+    .note-textarea:focus {
+      background: #ffffff;
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .print-status { display: none; }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-soft);
+    }
+    .empty-state.visible { display: block; }
+    .empty-state strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 0.92rem; }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =========================================================
+       Custom Reset Confirmation Modal
+       ========================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 390px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-card h3 { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .modal-card p { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .btn-cancel {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--slate-100);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--red-600);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       Responsive Tweaks
+       ========================================================= */
+    @media (max-width: 720px) {
+      .legend-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-layout {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .score-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+      .score-btn {
+        width: 100%;
+        white-space: normal;
+        line-height: 1.2;
+      }
+      .search-box {
+        max-width: none;
+      }
+    }
+
+    /* =========================================================
+       Print / PDF Export Styles
+       ========================================================= */
+    .print-only-header { display: none; }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt;
+      }
+      .no-print { display: none !important; }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-only-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .sticky-dashboard {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+      }
+      .panel-body.collapsed { display: block !important; }
+      .audit-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 12px !important;
+      }
+      .print-status {
+        display: inline-block !important;
+        font-weight: 800;
+        font-size: 0.78rem;
+        padding: 2px 8px;
+        border: 1px solid #94a3b8;
+        border-radius: 5px;
+      }
+      .note-wrap.open .note-textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 4px 0 0 !important;
+        resize: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Brand Header -->
+  <header class="brand-header no-print">
+    <div class="container brand-inner">
+      <div class="brand-left">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">KitchenSafe Audit</h1>
+          <p class="brand-sub">FSSAI Catering Food Safety Self-Audit &amp; Compliance Checklist (Q1–Q48)</p>
+        </div>
+      </div>
+      <div class="brand-actions">
+        <button id="btnReset" type="button" class="btn-header btn-reset">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          Reset Audit
+        </button>
+        <button id="btnPrint" type="button" class="btn-header btn-print">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save PDF Report
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Score Dashboard -->
+  <div class="sticky-dashboard">
+    <div class="container">
+      <!-- Print-only Report Title -->
+      <div class="print-only-header">
+        <div class="print-only-flex">
+          <div>
+            <h1 style="font-size:1.4rem;font-weight:800;">KitchenSafe Audit Report</h1>
+            <p style="font-size:0.82rem;color:#475569;">FSSAI Catering Food Safety Inspection &amp; Audit Checklist (48 Points)</p>
+          </div>
+          <div style="text-align:right;font-size:0.85rem;">
+            <div><strong>Score:</strong> <span id="printScore">0</span> / <span id="printMax">116</span> (<span id="printPct">0%</span>)</div>
+            <div><strong>Grade:</strong> <span id="printGrade">Pending</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-top">
+        <div class="score-group">
+          <div>
+            <div class="score-main">
+              <span id="scoreValue" class="score-num">0</span>
+              <span class="score-den">/ <span id="maxScoreValue">116</span> pts</span>
+              <span id="pctValue" class="score-pct">(0%)</span>
+              <span id="naBadge" class="na-tag"></span>
+            </div>
+            <div class="score-meta">
+              <span id="answeredCount">0</span> / 48 answered
+            </div>
+          </div>
+
+          <div id="gradeBadge" class="grade-badge">
+            <span id="gradeLetter" class="g-letter">Pending</span>
+            <span id="gradeLabel" class="g-label">Start scoring</span>
+          </div>
+        </div>
+
+        <span id="saveIndicator" class="save-pill no-print">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Auto-saved
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <!-- Critical Failure Alert Banner -->
+      <div id="criticalBanner" class="critical-banner" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+          <strong>CRITICAL FAILURE ALERT:</strong>
+          Overall grade is automatically set to <strong>No Grade (Non-Compliance)</strong> due to <strong>NC (Non-Compliance)</strong> on critical (*) question(s):
+          <strong id="criticalList"></strong>
+        </div>
+      </div>
+
+      <!-- Filter Pills & Search -->
+      <div class="controls-row no-print">
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">All 48</button>
+          <button type="button" class="filter-pill" data-filter="pending">Unanswered (<span id="cntPending">48</span>)</button>
+          <button type="button" class="filter-pill" data-filter="C">C (Compliance) (<span id="cntC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="PC">PC (Partial Compliance) (<span id="cntPC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="NC">NC (Non-Compliance) (<span id="cntNC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="NA">NA (Not Applicable) (<span id="cntNA">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="critical">Critical * (<span id="cntCritical">11</span>)</button>
+        </div>
+      </div>
+
+      <!-- Filter Pills & Search -->
+      <div class="controls-row no-print">
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">All 48</button>
+          <button type="button" class="filter-pill" data-filter="pending">Pending (<span id="cntPending">48</span>)</button>
+          <button type="button" class="filter-pill" data-filter="C">C (<span id="cntC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="PC">PC (<span id="cntPC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="NC">NC (<span id="cntNC">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="critical">Critical * (<span id="cntCritical">11</span>)</button>
+          <button type="button" class="filter-pill" data-filter="NA">NA (<span id="cntNA">0</span>)</button>
+        </div>
+
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" class="search-input" placeholder="Search Q#, keyword, category..." aria-label="Search audit questions" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Collapsible Outlet Details Panel -->
+    <section class="panel">
+      <button id="metaToggle" type="button" class="panel-toggle no-print" aria-expanded="true">
+        <span class="panel-toggle-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Outlet / Audit Details</span>
+          <span id="metaSummary" class="meta-summary"></span>
+        </span>
+        <svg id="metaChevron" class="chevron open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div id="metaBody" class="panel-body">
+        <div class="meta-grid">
+          <div class="field">
+            <label for="metaFboName">Outlet / FBO Name</label>
+            <input id="metaFboName" type="text" placeholder="e.g., K.C. Residency Kitchen / Jasmine Hospitality" />
+          </div>
+          <div class="field">
+            <label for="metaLicense">FSSAI License No.</label>
+            <input id="metaLicense" type="text" placeholder="14-digit FSSAI License No." />
+          </div>
+          <div class="field">
+            <label for="metaDate">Audit Date</label>
+            <input id="metaDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="metaAuditor">Food Safety Officer / Auditor</label>
+            <input id="metaAuditor" type="text" placeholder="e.g., Dr. Chef Sanjay Jamwal / Lead Auditor" />
+          </div>
+          <div class="field">
+            <label for="metaRep">FBO's Representative</label>
+            <input id="metaRep" type="text" placeholder="Outlet Chef / Catering Manager" />
+          </div>
+          <div class="field">
+            <label for="metaAddress">Outlet Address</label>
+            <input id="metaAddress" type="text" placeholder="Kitchen / banquet / outlet address" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grading Legend -->
+    <section class="legend-grid no-print" aria-label="Grading tiers">
+      <div class="legend-card l-aplus">
+        <div><strong>A+ Grade</strong>Exemplar</div>
+        <span class="l-val">&ge; 90%</span>
+      </div>
+      <div class="legend-card l-a">
+        <div><strong>A Grade</strong>Satisfactory</div>
+        <span class="l-val">80–89%</span>
+      </div>
+      <div class="legend-card l-b">
+        <div><strong>B Grade</strong>Needs Improvement</div>
+        <span class="l-val">50–79%</span>
+      </div>
+      <div class="legend-card l-fail">
+        <div><strong>No Grade</strong>Non-Compliance</div>
+        <span class="l-val">&lt; 50% / *NC</span>
+      </div>
+    </section>
+
+    <!-- Flat Sequential Checklist Container (Q1 through Q48) -->
+    <section id="checklistContainer" class="checklist-list" aria-label="FSSAI Audit Questions 1 to 48"></section>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="empty-state">
+      <strong>No questions match your current filter or search.</strong>
+      Try clicking "All 48" or clearing the search box.
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print">
+    <div class="container footer-inner">
+      <span>KitchenSafe Audit — Based on FSSAI Catering Food Safety Inspection &amp; Audit Checklist (48 Questions / 116 Points).</span>
+      <span>Asterisk (*) items are critical food safety requirements.</span>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 id="resetModalTitle">Reset Audit Checklist?</h3>
+      <p>This will clear all scores, corrective action notes, and outlet details from this device. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="btnCancelReset" type="button" class="btn-cancel">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="btn-danger">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // Exact 48 FSSAI Audit Questions (Total = 116 points)
+      // Strictly flat sequential order: Q1 -> Q48
+      // =========================================================
+      const QUESTIONS = [
+        { id: 1,  max: 2, critical: false, category: 'Licensing', text: 'Food establishment has an updated FSSAI license and is displayed at a prominent location.' },
+        { id: 2,  max: 2, critical: false, category: 'Design & Facilities', text: 'The design of food premises provides adequate working space; permit maintenance & cleaning to prevent the entry of dirt, dust & pests.' },
+        { id: 3,  max: 2, critical: false, category: 'Design & Facilities', text: 'The internal structure & fittings are made of non-toxic and impermeable material.' },
+        { id: 4,  max: 2, critical: false, category: 'Design & Facilities', text: 'Walls, ceilings & doors are free from flaking paint or plaster, condensation & shedding particles.' },
+        { id: 5,  max: 2, critical: false, category: 'Design & Facilities', text: 'Floors are non-absorbent, non-slippery & sloped appropriately.' },
+        { id: 6,  max: 2, critical: false, category: 'Design & Facilities', text: 'Windows are kept closed & fitted with insect proof screen when opening to external environment.' },
+        { id: 7,  max: 2, critical: false, category: 'Design & Facilities', text: 'Doors are smooth and non-absorbent. Suitable precautions have been taken to prevent entry of pests.' },
+        { id: 8,  max: 4, critical: true,  category: 'Design & Facilities', text: 'Potable water (meeting standards of IS:10500 & tested semi-annually with records maintained thereof) is used as product ingredient or in contact with food or food contact surface.' },
+        { id: 9,  max: 2, critical: false, category: 'Design & Facilities', text: 'Equipment and containers are made of non-toxic, impervious, non-corrosive material which is easy to clean & disinfect.' },
+        { id: 10, max: 2, critical: false, category: 'Design & Facilities', text: 'Adequate facilities for heating, cooling, refrigeration and freezing food & facilitate monitoring of temperature.' },
+        { id: 11, max: 2, critical: false, category: 'Design & Facilities', text: 'Premise has sufficient lighting. Lighting fixtures are protected to prevent contamination on breakage.' },
+        { id: 12, max: 2, critical: false, category: 'Design & Facilities', text: 'Adequate ventilation is provided within the premises.' },
+        { id: 13, max: 2, critical: false, category: 'Design & Facilities', text: 'An adequate storage facility for food, packaging materials, chemicals, personnel items etc. is available.' },
+        { id: 14, max: 2, critical: false, category: 'Design & Facilities', text: 'Personnel hygiene facilities are available including adequate number of hand washing facilities, toilets, change rooms for employees.' },
+        { id: 15, max: 2, critical: false, category: 'Design & Facilities', text: 'Food material is tested either through internal laboratory or through an accredited lab. Check for records.' },
+        { id: 16, max: 2, critical: false, category: 'Control of Operation', text: 'Incoming material is procured as per internally laid down specification from approved vendors. Check for records (CoA, Form E, specifications, supplier name & address, batch no., mfg., use by/expiry date, quantity procured etc.).' },
+        { id: 17, max: 2, critical: false, category: 'Control of Operation', text: 'Raw materials are inspected at the time of receiving for food safety hazards (produce like vegetables, fruits, eggs checked for spoilage and accepted only in good condition).' },
+        { id: 18, max: 2, critical: false, category: 'Control of Operation', text: 'Incoming material, semi or final products are stored according to temperature requirement in a hygienic environment. FIFO & FEFO is practised (animal origin foods stored at <= 4°C).' },
+        { id: 19, max: 2, critical: false, category: 'Control of Operation', text: 'All raw materials are cleaned thoroughly before food preparation.' },
+        { id: 20, max: 2, critical: false, category: 'Control of Operation', text: 'Proper segregation of raw, cooked; vegetarian and non-vegetarian food is done.' },
+        { id: 21, max: 2, critical: false, category: 'Control of Operation', text: 'All equipment is adequately sanitized before and after food preparation.' },
+        { id: 22, max: 4, critical: true,  category: 'Control of Operation', text: 'Frozen food is thawed hygienically. No thawed food is stored for later use (meat/fish/poultry thawed in refrigerator at <= 5°C or microwave; seafood in cold potable running water <= 15°C within 90 min).' },
+        { id: 23, max: 4, critical: true,  category: 'Control of Operation', text: 'Vegetarian items cooked to min 60°C for 10 min or 65°C for 2 min core temp. Non-veg cooked to min 65°C for 10 min, 70°C for 2 min, or 75°C for 15 sec core temp.' },
+        { id: 24, max: 4, critical: true,  category: 'Control of Operation', text: 'Cooked food intended for refrigeration is cooled appropriately (high risk food cooled from 60°C to 21°C within 2 hrs and further cooled to 5°C within 2 hrs).' },
+        { id: 25, max: 2, critical: false, category: 'Control of Operation', text: 'Food portioning is done in hygienic conditions. High risk food portioned in refrigerated area or refrigerated within 30 min; large amounts below 15°C.' },
+        { id: 26, max: 4, critical: true,  category: 'Control of Operation', text: 'Hot food held at >= 65°C (non-veg >= 70°C). Cold foods maintained at <= 5°C and frozen products at <= -18°C.' },
+        { id: 27, max: 4, critical: true,  category: 'Control of Operation', text: 'Reheating is done appropriately; no indirect reheating (adding hot water, bain-marie, lamp). Core temp reaches 75°C for at least 2 minutes.' },
+        { id: 28, max: 2, critical: false, category: 'Control of Operation', text: 'Oil being used is suitable for cooking. Periodic verification of fat and oil by checking color, flavor, and floated elements is done.' },
+        { id: 29, max: 4, critical: true,  category: 'Control of Operation', text: 'Vehicle intended for food transportation is kept clean, maintained, and maintains required temp (hot >= 65°C, cold <= 5°C, frozen <= -18°C or delivered within 2 hrs).' },
+        { id: 30, max: 2, critical: false, category: 'Control of Operation', text: 'Food and non-food products transported at the same time in the same vehicle are separated adequately to avoid risk.' },
+        { id: 31, max: 2, critical: false, category: 'Control of Operation', text: 'Cutlery, crockery used for serving and dinner accompaniments at dining service are clean, sanitized, and free from unhygienic matter.' },
+        { id: 32, max: 2, critical: false, category: 'Control of Operation', text: 'Packaging and wrapping material coming in contact with food is clean and of food grade quality.' },
+        { id: 33, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Cleaning of equipment and food premises is done as per cleaning schedule & programme. No stagnation of water in food zones.' },
+        { id: 34, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Preventive maintenance of equipment and machinery is carried out regularly per manufacturer instructions. Check records.' },
+        { id: 35, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Measuring & monitoring devices are calibrated periodically.' },
+        { id: 36, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Pest control program is available & carried out by trained, experienced personnel. Check records.' },
+        { id: 37, max: 4, critical: true,  category: 'Maintenance & Sanitation', text: 'No signs of pest activity or infestation in premises (eggs, larvae, faeces etc.).' },
+        { id: 38, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Drains are designed to meet expected flow loads and equipped with grease and cockroach traps to capture contaminants and pests.' },
+        { id: 39, max: 2, critical: false, category: 'Maintenance & Sanitation', text: 'Food waste and other refuse are removed periodically from food handling areas to avoid accumulation.' },
+        { id: 40, max: 2, critical: false, category: 'Personal Hygiene', text: 'Annual medical examination & inoculation of food handlers against enteric group of diseases is done. Check records.' },
+        { id: 41, max: 2, critical: false, category: 'Personal Hygiene', text: 'No person suffering from a disease/illness or with open wounds/burns is involved in handling food or food-contact materials.' },
+        { id: 42, max: 4, critical: true,  category: 'Personal Hygiene', text: 'Food handlers maintain personal cleanliness (clean clothes, trimmed nails, waterproof bandage) and behaviour (hand washing, no loose jewellery, no smoking, no spitting).' },
+        { id: 43, max: 2, critical: false, category: 'Personal Hygiene', text: 'Food handlers are equipped with suitable aprons, gloves, headgear, etc. wherever necessary.' },
+        { id: 44, max: 2, critical: false, category: 'Training & Records', text: 'Internal / External audit of the system is done periodically. Check records.' },
+        { id: 45, max: 2, critical: false, category: 'Training & Records', text: 'Food Business has an effective consumer complaints redressal mechanism.' },
+        { id: 46, max: 2, critical: false, category: 'Training & Records', text: 'Food handlers have necessary knowledge, skills & are trained to handle food safely. Check training records.' },
+        { id: 47, max: 4, critical: true,  category: 'Training & Records', text: 'Appropriate documentation & records are available and retained for a period of one year, whichever is more.' },
+        { id: 48, max: 2, critical: false, category: 'Training & Records', text: 'Corrective and Preventive Actions (CAPA) from previous audits are documented, tracked, and closed on time.' }
+      ];
+
+      const STORAGE_KEY = 'kitchensafe_audit_v4';
+      const BASE_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + q.max, 0); // 116
+      const CRITICAL_TOTAL = QUESTIONS.filter(q => q.critical).length;
+
+      // Default fresh state
+      function createDefaultState() {
+        return {
+          meta: {
+            fboName: '',
+            license: '',
+            date: new Date().toISOString().split('T')[0],
+            auditor: '',
+            rep: '',
+            address: ''
+          },
+          scores: {}, // { [id]: 'C' | 'PC' | 'NC' | 'NA' }
+          notes: {},  // { [id]: string }
+          filter: 'all',
+          search: ''
+        };
+      }
+
+      let state = createDefaultState();
+      let saveTimer = null;
+
+      // Safe localStorage wrappers
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.meta = Object.assign(state.meta, parsed.meta || {});
+              state.scores = (parsed.scores && typeof parsed.scores === 'object') ? parsed.scores : {};
+              state.notes = (parsed.notes && typeof parsed.notes === 'object') ? parsed.notes : {};
+            }
+          }
+        } catch (err) {
+          // Safely ignore storage errors in private/sandboxed contexts
+        }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            meta: state.meta,
+            scores: state.scores,
+            notes: state.notes
+          }));
+          const pill = document.getElementById('saveIndicator');
+          if (pill) {
+            pill.style.opacity = '1';
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => { pill.style.opacity = '0.55'; }, 1200);
+          }
+        } catch (err) {
+          // Safely ignore storage errors
+        }
+      }
+
+      function getPoints(q, status) {
+        if (status === 'C') return q.max;
+        if (status === 'PC') return q.critical ? 0 : 1;
+        return 0;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Initialize all DOM interactions once document is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+
+        // Grab DOM references safely
+        const elScore = document.getElementById('scoreValue');
+        const elMaxScore = document.getElementById('maxScoreValue');
+        const elPct = document.getElementById('pctValue');
+        const elNaBadge = document.getElementById('naBadge');
+        const elAnswered = document.getElementById('answeredCount');
+        const elProgress = document.getElementById('progressFill');
+        const elGradeBadge = document.getElementById('gradeBadge');
+        const elGradeLetter = document.getElementById('gradeLetter');
+        const elGradeLabel = document.getElementById('gradeLabel');
+        const elCritBanner = document.getElementById('criticalBanner');
+        const elCritList = document.getElementById('criticalList');
+
+        const elPrintScore = document.getElementById('printScore');
+        const elPrintMax = document.getElementById('printMax');
+        const elPrintPct = document.getElementById('printPct');
+        const elPrintGrade = document.getElementById('printGrade');
+
+        const elCntPending = document.getElementById('cntPending');
+        const elCntC = document.getElementById('cntC');
+        const elCntPC = document.getElementById('cntPC');
+        const elCntNC = document.getElementById('cntNC');
+        const elCntCritical = document.getElementById('cntCritical');
+        const elCntNA = document.getElementById('cntNA');
+
+        const elChecklist = document.getElementById('checklistContainer');
+        const elEmpty = document.getElementById('emptyState');
+        const elSearch = document.getElementById('searchInput');
+        const elFilterPills = document.getElementById('filterPills');
+
+        const elMetaToggle = document.getElementById('metaToggle');
+        const elMetaBody = document.getElementById('metaBody');
+        const elMetaChevron = document.getElementById('metaChevron');
+        const elMetaSummary = document.getElementById('metaSummary');
+
+        const elBtnPrint = document.getElementById('btnPrint');
+        const elBtnReset = document.getElementById('btnReset');
+        const elResetModal = document.getElementById('resetModal');
+        const elBtnCancelReset = document.getElementById('btnCancelReset');
+        const elBtnConfirmReset = document.getElementById('btnConfirmReset');
+
+        const metaFields = [
+          { id: 'metaFboName', key: 'fboName' },
+          { id: 'metaLicense', key: 'license' },
+          { id: 'metaDate', key: 'date' },
+          { id: 'metaAuditor', key: 'auditor' },
+          { id: 'metaRep', key: 'rep' },
+          { id: 'metaAddress', key: 'address' }
+        ];
+
+        function syncMetaUI() {
+          metaFields.forEach(f => {
+            const input = document.getElementById(f.id);
+            if (input) input.value = state.meta[f.key] || '';
+          });
+          updateMetaSummary();
+        }
+
+        function updateMetaSummary() {
+          if (!elMetaSummary) return;
+          const parts = [state.meta.fboName, state.meta.date].filter(Boolean);
+          elMetaSummary.textContent = parts.length ? `— ${parts.join(' • ')}` : '';
+        }
+
+        function updateDashboard() {
+          let earnedTotal = 0;
+          let applicableMax = BASE_MAX_POINTS;
+          let answered = 0;
+          let cCount = 0;
+          let pcCount = 0;
+          let ncCount = 0;
+          let naCount = 0;
+          const failedCritical = [];
+
+          QUESTIONS.forEach(q => {
+            const st = state.scores[q.id];
+            if (!st) return;
+            answered++;
+            if (st === 'NA') {
+              naCount++;
+              applicableMax -= q.max;
+            } else {
+              earnedTotal += getPoints(q, st);
+            }
+            if (st === 'C') cCount++;
+            if (st === 'PC') pcCount++;
+            if (st === 'NC') {
+              ncCount++;
+              if (q.critical) failedCritical.push(`Q${q.id}*`);
+            }
+          });
+
+          const pctExact = applicableMax > 0 ? (earnedTotal / applicableMax) * 100 : 0;
+          const pctStr = `${pctExact.toFixed(1).replace(/\.0$/, '')}%`;
+
+          // Update numbers
+          if (elScore) elScore.textContent = earnedTotal;
+          if (elMaxScore) elMaxScore.textContent = applicableMax;
+          if (elPct) elPct.textContent = `(${pctStr})`;
+          if (elAnswered) elAnswered.textContent = answered;
+          if (elProgress) elProgress.style.width = `${Math.round((answered / QUESTIONS.length) * 100)}%`;
+
+          if (elNaBadge) {
+            if (naCount > 0) {
+              elNaBadge.textContent = `${naCount} NA excluded`;
+              elNaBadge.classList.add('visible');
+            } else {
+              elNaBadge.classList.remove('visible');
+            }
+          }
+
+          // Filter pill counts
+          if (elCntPending) elCntPending.textContent = QUESTIONS.length - answered;
+          if (elCntC) elCntC.textContent = cCount;
+          if (elCntPC) elCntPC.textContent = pcCount;
+          if (elCntNC) elCntNC.textContent = ncCount;
+          if (elCntCritical) elCntCritical.textContent = CRITICAL_TOTAL;
+          if (elCntNA) elCntNA.textContent = naCount;
+
+          // Critical Banner
+          if (elCritBanner && elCritList) {
+            if (failedCritical.length > 0) {
+              elCritList.textContent = failedCritical.join(', ');
+              elCritBanner.classList.add('visible');
+            } else {
+              elCritBanner.classList.remove('visible');
+            }
+          }
+
+          // Grade Calculation
+          let gradeText = 'Pending';
+          let gradeSub = 'Start scoring';
+          let gradeClass = 'grade-badge';
+
+          if (failedCritical.length > 0) {
+            gradeText = 'No Grade';
+            gradeSub = 'Non-Compliance (*NC)';
+            gradeClass += ' grade-fail';
+          } else if (answered === 0) {
+            gradeText = 'Pending';
+            gradeSub = 'Start scoring';
+          } else if (pctExact >= 90) {
+            gradeText = 'A+ Grade';
+            gradeSub = 'Exemplar';
+            gradeClass += ' grade-aplus';
+          } else if (pctExact >= 80) {
+            gradeText = 'A Grade';
+            gradeSub = 'Satisfactory';
+            gradeClass += ' grade-a';
+          } else if (pctExact >= 50) {
+            gradeText = 'B Grade';
+            gradeSub = 'Needs Improvement';
+            gradeClass += ' grade-b';
+          } else {
+            gradeText = 'No Grade';
+            gradeSub = 'Non-Compliance';
+            gradeClass += ' grade-fail';
+          }
+
+          if (elGradeBadge) elGradeBadge.className = gradeClass;
+          if (elGradeLetter) elGradeLetter.textContent = gradeText;
+          if (elGradeLabel) elGradeLabel.textContent = gradeSub;
+
+          // Sync Print Header
+          if (elPrintScore) elPrintScore.textContent = earnedTotal;
+          if (elPrintMax) elPrintMax.textContent = applicableMax;
+          if (elPrintPct) elPrintPct.textContent = pctStr;
+          if (elPrintGrade) elPrintGrade.textContent = `${gradeText} (${gradeSub})`;
+        }
+
+        function matchesFilter(q) {
+          const st = state.scores[q.id];
+          const f = state.filter;
+          if (f === 'pending' && st) return false;
+          if (f === 'C' && st !== 'C') return false;
+          if (f === 'PC' && st !== 'PC') return false;
+          if (f === 'NC' && st !== 'NC') return false;
+          if (f === 'NA' && st !== 'NA') return false;
+          if (f === 'critical' && !q.critical) return false;
+
+          const term = state.search.trim().toLowerCase();
+          if (term) {
+            const note = (state.notes[q.id] || '').toLowerCase();
+            const hit = (
+              `q${q.id}`.includes(term) ||
+              String(q.id) === term ||
+              q.text.toLowerCase().includes(term) ||
+              q.category.toLowerCase().includes(term) ||
+              note.includes(term)
+            );
+            if (!hit) return false;
+          }
+          return true;
+        }
+
+        function renderChecklist() {
+          if (!elChecklist || !elEmpty) return;
+
+          const visible = QUESTIONS.filter(matchesFilter);
+          if (visible.length === 0) {
+            elChecklist.innerHTML = '';
+            elEmpty.classList.add('visible');
+            return;
+          }
+          elEmpty.classList.remove('visible');
+
+          const html = visible.map(q => {
+            const st = state.scores[q.id] || '';
+            const note = state.notes[q.id] || '';
+            const earned = getPoints(q, st);
+            const isCritFail = q.critical && st === 'NC';
+            const cardCls = `audit-card${q.critical ? ' is-critical' : ''}${isCritFail ? ' is-critical-fail' : ''}`;
+            const STATUS_LABELS = {
+              C: 'C (Compliance)',
+              PC: 'PC (Partial Compliance)',
+              NC: 'NC (Non-Compliance)',
+              NA: 'NA (Not Applicable)'
+            };
+            const statusText = st ? (st === 'NA' ? 'NA (Not Applicable) — Excluded' : `${earned} / ${q.max} pts`) : `Max: ${q.max} pts`;
+            const pcDisabledAttr = q.critical ? 'disabled aria-disabled="true" title="PC (Partial Compliance) is not allowed on Critical (*) items"' : 'title="PC (Partial Compliance) — 1 pt"';
+
+            return `
+              <article class="${cardCls}" data-qid="${q.id}">
+                <div class="card-layout">
+                  <div class="card-content">
+                    <div class="card-badges">
+                      <span class="q-badge${q.critical ? ' critical' : ''}">Q${q.id}${q.critical ? '*' : ''}</span>
+                      ${q.critical ? '<span class="crit-pill">Critical</span>' : ''}
+                      <span class="cat-pill">${escapeHtml(q.category)}</span>
+                      <span class="pts-info">${st ? `Scored: <strong>${statusText}</strong>` : statusText}</span>
+                      <span class="print-status">${st ? `Status: ${STATUS_LABELS[st] || st}` : 'Not Scored'}</span>
+                    </div>
+                    <p class="q-text">${escapeHtml(q.text)}</p>
+                    <div class="note-section">
+                      <button type="button" class="note-toggle-btn no-print" data-note-toggle="${q.id}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9"></path>
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                        ${note ? 'Edit Corrective Action Note' : 'Add Corrective Action Note'}
+                      </button>
+                      <div class="note-wrap${note ? ' open' : ''}" id="noteWrap-${q.id}">
+                        <textarea class="note-textarea" data-note-input="${q.id}" placeholder="Observation, corrective action, or responsible person...">${escapeHtml(note)}</textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="score-controls no-print" role="group" aria-label="Score Q${q.id}">
+                    <button type="button" class="score-btn${st === 'C' ? ' active-C' : ''}" data-score-id="${q.id}" data-score-val="C" title="C (Compliance) — Full points">C (Compliance)</button>
+                    <button type="button" class="score-btn${st === 'PC' ? ' active-PC' : ''}" data-score-id="${q.id}" data-score-val="PC" ${pcDisabledAttr}>PC (Partial Compliance)</button>
+                    <button type="button" class="score-btn${st === 'NC' ? ' active-NC' : ''}" data-score-id="${q.id}" data-score-val="NC" title="NC (Non-Compliance) — 0 points">NC (Non-Compliance)</button>
+                    <button type="button" class="score-btn${st === 'NA' ? ' active-NA' : ''}" data-score-id="${q.id}" data-score-val="NA" title="NA (Not Applicable) — Excluded">NA (Not Applicable)</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          elChecklist.innerHTML = html;
+        }
+
+        // Event Delegation on Checklist Container
+        if (elChecklist) {
+          elChecklist.addEventListener('click', (e) => {
+            const scoreBtn = e.target.closest('[data-score-id]');
+            if (scoreBtn && !scoreBtn.disabled) {
+              const id = Number(scoreBtn.getAttribute('data-score-id'));
+              const val = scoreBtn.getAttribute('data-score-val');
+              const qObj = QUESTIONS.find(item => item.id === id);
+              if (val === 'PC' && qObj && qObj.critical) return;
+
+              if (state.scores[id] === val) {
+                delete state.scores[id];
+              } else {
+                state.scores[id] = val;
+              }
+              saveState();
+              updateDashboard();
+              renderChecklist();
+              return;
+            }
+
+            const noteBtn = e.target.closest('[data-note-toggle]');
+            if (noteBtn) {
+              const id = noteBtn.getAttribute('data-note-toggle');
+              const wrap = document.getElementById(`noteWrap-${id}`);
+              if (wrap) {
+                wrap.classList.toggle('open');
+                if (wrap.classList.contains('open')) {
+                  const ta = wrap.querySelector('textarea');
+                  if (ta) ta.focus();
+                }
+              }
+            }
+          });
+
+          elChecklist.addEventListener('input', (e) => {
+            const ta = e.target.closest('[data-note-input]');
+            if (ta) {
+              const id = Number(ta.getAttribute('data-note-input'));
+              state.notes[id] = ta.value;
+              saveState();
+            }
+          });
+        }
+
+        // Filter Pills
+        if (elFilterPills) {
+          elFilterPills.addEventListener('click', (e) => {
+            const pill = e.target.closest('[data-filter]');
+            if (!pill) return;
+            state.filter = pill.getAttribute('data-filter');
+            elFilterPills.querySelectorAll('.filter-pill').forEach(p => {
+              p.classList.toggle('active', p === pill);
+            });
+            renderChecklist();
+          });
+        }
+
+        // Search Input
+        if (elSearch) {
+          elSearch.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            renderChecklist();
+          });
+        }
+
+        // Metadata Inputs
+        metaFields.forEach(f => {
+          const input = document.getElementById(f.id);
+          if (!input) return;
+          input.addEventListener('input', (e) => {
+            state.meta[f.key] = e.target.value;
+            updateMetaSummary();
+            saveState();
+          });
+        });
+
+        // Collapsible Metadata Toggle
+        if (elMetaToggle && elMetaBody && elMetaChevron) {
+          elMetaToggle.addEventListener('click', () => {
+            const isCollapsed = elMetaBody.classList.toggle('collapsed');
+            elMetaChevron.classList.toggle('open', !isCollapsed);
+            elMetaToggle.setAttribute('aria-expanded', String(!isCollapsed));
+          });
+        }
+
+        // Print / Save PDF Report
+        if (elBtnPrint) {
+          elBtnPrint.addEventListener('click', () => {
+            const prevFilter = state.filter;
+            const prevSearch = state.search;
+            if (prevFilter !== 'all' || prevSearch !== '') {
+              state.filter = 'all';
+              state.search = '';
+              renderChecklist();
+            }
+            window.print();
+            if (prevFilter !== 'all' || prevSearch !== '') {
+              state.filter = prevFilter;
+              state.search = prevSearch;
+              renderChecklist();
+            }
+          });
+        }
+
+        // Reset Confirmation Modal
+        if (elBtnReset && elResetModal) {
+          elBtnReset.addEventListener('click', () => {
+            elResetModal.classList.add('open');
+          });
+        }
+        if (elBtnCancelReset && elResetModal) {
+          elBtnCancelReset.addEventListener('click', () => {
+            elResetModal.classList.remove('open');
+          });
+        }
+        if (elResetModal) {
+          elResetModal.addEventListener('click', (e) => {
+            if (e.target === elResetModal) elResetModal.classList.remove('open');
+          });
+        }
+        if (elBtnConfirmReset && elResetModal) {
+          elBtnConfirmReset.addEventListener('click', () => {
+            state = createDefaultState();
+            try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+            if (elSearch) elSearch.value = '';
+            if (elFilterPills) {
+              elFilterPills.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+              });
+            }
+            syncMetaUI();
+            updateDashboard();
+            renderChecklist();
+            elResetModal.classList.remove('open');
+          });
+        }
+
+        // Initial Render
+        syncMetaUI();
+        updateDashboard();
+        renderChecklist();
+      });
+    })();
+  </script>
+</body>
+</html>
